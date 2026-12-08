@@ -23,6 +23,7 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
 - Split a latency into parts that sum to 100% (pool wait, DB, Redis, HTTP, other). Name the remainder.
 - Executor-time stats miss parse, plan and CPU queueing. Cross-check with Little's law: active = calls/s x duration.
 - When prod can't be measured, reproduce its plan in a local lab, then vary one factor at a time.
+- Confirm a lab against prod: for each factor that reproduces the symptom, show prod reaches the same condition at the simulated level (link, window). Only matched factors are causes; for those, the lab's consequences and fixes are assumed to transfer. Lab-only factors are reported as ruled out.
 - A query rewrite ships with a parity check: identical rows in every data shape.
 - Prove tests cover the change: break it, watch a test fail, restore.
 - After a deploy, compare at matched traffic (same hours, prior days) and schedule the peak re-check.
