@@ -93,6 +93,7 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
   `git branch --unset-upstream; LEFTHOOK=0 git-spice branch track --base main`
 - Submit: `LEFTHOOK=0 git-spice branch submit --draft --title "<commit>" --body "$(cat body.md)"`. Never --fill (copies stale local main).
 - PR body sections: Description, Tests, Risk, Deploy Plan. No footer, no "Generated with".
+- Before submitting or pushing a PR: run the dust-flavify skill on the diff, fix what is worth fixing, then give jd its signal in chat (verdict, top findings, what you fixed, what you left and why).
 - Test DB: `psql postgres://test:test@localhost:5433/postgres -c 'CREATE DATABASE dust_front_test_<b>'`, then from front/: `NODE_ENV=test FRONT_DATABASE_URI=postgres://test:test@localhost:5433/dust_front_test_<b> npx tsx admin/db.ts`. Vitest needs the same two env vars plus a hive env.sh for Redis etc.
 - Checks: `node_modules/.bin/oxfmt` and oxlint on changed files (CI format check is oxfmt). tsgo errors only count in touched files (the symlinked node_modules carries a stale baseline).
 - No Promise.all: concurrentExecutor. No denormalization for read perf: rewrite the SQL. Never index hot-updated columns (check updatesPerMinute).
