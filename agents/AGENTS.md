@@ -74,6 +74,7 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
 
 # Parallel work
 
+- Keep the main loop interactive: any investigation or change needing more than a few tool calls (Datadog/pganalyze digging, code surveys, labs, PRs) runs in a background agent. The main loop only briefs, relays and answers.
 - Several asks in one message: one background agent per ask, all launched in the same turn. See the fan-out skill.
 - Options to compare: build and measure each in parallel, recommend one, keep the loser unpublished.
 - Relay each result as it lands, after checking its key claim. Keep a status table of open threads.
