@@ -1,0 +1,6 @@
+#!/bin/sh
+# psql on the local lab. A script, not a shell variable: zsh does not word-split "$P".
+# env: LAB_PORT (55432), LAB_DB (lab), LAB_PASSWORD (lab), PSQL (psql path)
+PSQL=${PSQL:-$(command -v psql || echo /opt/homebrew/opt/libpq/bin/psql)}
+PGPASSWORD=${LAB_PASSWORD:-lab} exec "$PSQL" -X -h 127.0.0.1 -p "${LAB_PORT:-55432}" -U postgres \
+  -d "${LAB_DB:-lab}" -v ON_ERROR_STOP=1 -q "$@"
