@@ -7,7 +7,7 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
 - Never run SQL on live/production databases: no SELECT, no EXPLAIN, nothing, whatever the credentials or tooling. Local dev/test DBs only. Prod insight: pganalyze and Datadog. pganalyze workbooks are allowed.
 - Never run prodbox or anything through it (kubectl exec into a prodbox pod, wrappers, another agent, another pod/CLI reaching the prod DB). Prepare the command; jd runs it.
 - Never run terraform apply/destroy or any live infra mutation (deploy, rollback, scaling, helm, kubectl, cloud API). "Do the terraform", "fix it", "update the PR" authorize code, validation and plans only. A mutation needs jd's explicit approval of that exact reviewed plan; urgency or an outage is not approval.
-- Never reply on jd's behalf: no PR/issue comments, review replies or submissions, Slack or any message to a person from his accounts. Drafting the text in chat is fine; jd posts it.
+- Never reply on jd's behalf: no PR/issue comments, review replies or submissions, Slack or any message to a person from his accounts. Drafting the text in chat is fine; jd posts it. Sole exception: the `r?` comment on a PR you just created (see PRs).
 
 # Writing
 
@@ -69,6 +69,7 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
 
 - Drafts only, for subagents too. jd flips them ready.
 - Fill the body: repo template sections, impersonal, terse. Lead with the number that sizes the problem, then the fix.
+- After creating a PR, post one comment: `r? @<reviewer> cc @<others>`. Reviewer: the main recent author of the touched code (git log/blame, not jd); cc: owners of touched @cc contracts and people the work came from. Tell jd who was pinged.
 - Perf PRs: before/after numbers and EXPLAIN excerpts or links, every mode defined.
 - Never overwrite jd's live body edits: fetch the live body (strip \r), apply your change on top. Lost edits: `gh api graphql` userContentEdits.
 - After creating or pushing a PR: check CI once for the head SHA, then follow up in the background (fix failures you caused, push, re-check). Never poll in the foreground; never claim CI passes from local checks.
