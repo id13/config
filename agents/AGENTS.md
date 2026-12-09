@@ -7,7 +7,7 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
 - Never run SQL on live/production databases: no SELECT, no EXPLAIN, nothing, whatever the credentials or tooling. Local dev/test DBs only. Prod insight: pganalyze and Datadog. pganalyze workbooks are allowed.
 - Never run prodbox or anything through it (kubectl exec into a prodbox pod, wrappers, another agent, another pod/CLI reaching the prod DB). Prepare the command; jd runs it.
 - Never run terraform apply/destroy or any live infra mutation (deploy, rollback, scaling, helm, kubectl, cloud API). "Do the terraform", "fix it", "update the PR" authorize code, validation and plans only. A mutation needs jd's explicit approval of that exact reviewed plan; urgency or an outage is not approval.
-- Never reply on jd's behalf: no PR/issue comments, review replies or submissions, Slack or any message to a person from his accounts. Drafting the text in chat is fine; jd posts it. Sole exception: the `r? cc` comment on a PR you created (see PRs).
+- Never reply on jd's behalf: no PR/issue comments, review replies or submissions, Slack or any message to a person from his accounts. Drafting the text in chat is fine; jd posts it. Sole exception: the `r? cc` comment on a PR you create or push to (see PRs).
 
 # Writing
 
@@ -70,7 +70,7 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
 - Drafts only, for subagents too. jd flips them ready.
 - Fill the body: repo template sections, impersonal, terse. Lead with the number that sizes the problem, then the fix.
 - Each section opens with a few high-level bullets (problem size, change, expected gain, risk). Tables, links, method, lab, security analysis and other deep dives go in `<details><summary>Topic</summary>` blocks below them.
-- After creating a PR, post exactly one comment with the literal body `r? cc`, nothing else. Never request a human review or @-mention anyone.
+- After creating a PR or pushing to one, post a comment with the literal body `r? cc`, nothing else (one per push). Never request a human review or @-mention anyone.
 - Perf PRs: before/after numbers and EXPLAIN excerpts or links, every mode defined.
 - Never overwrite jd's live body edits: fetch the live body (strip \r), apply your change on top. Lost edits: `gh api graphql` userContentEdits.
 - After creating or pushing a PR: check CI once for the head SHA, then follow up in the background (fix failures you caused, push, re-check). Never poll in the foreground; never claim CI passes from local checks.
