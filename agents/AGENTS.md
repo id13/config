@@ -69,6 +69,7 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
 
 - Drafts only, for subagents too. jd flips them ready.
 - Fill the body: repo template sections, impersonal, terse. Lead with the number that sizes the problem, then the fix.
+- Each section opens with a few high-level bullets (problem size, change, expected gain, risk). Tables, links, method, lab, security analysis and other deep dives go in `<details><summary>Topic</summary>` blocks below them.
 - After creating a PR, post exactly one comment with the literal body `r? cc`, nothing else. Never request a human review or @-mention anyone.
 - Perf PRs: before/after numbers and EXPLAIN excerpts or links, every mode defined.
 - Never overwrite jd's live body edits: fetch the live body (strip \r), apply your change on top. Lost edits: `gh api graphql` userContentEdits.
