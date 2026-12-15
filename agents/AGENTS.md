@@ -62,7 +62,7 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
 - Never commit on main. Never --no-verify.
 - Never run Lefthook: prefix agent git and git-spice commands with LEFTHOOK=0. Run format and lint by hand on changed files.
 - tsgo is slow and RAM hungry: run it once, when types changed, never several at once (one agent at a time).
-- Commit completed work after its checks pass, without waiting to be asked. Only the task's changes; unrelated pre-existing changes stay out.
+- Commit completed work once checks pass. After review, the primary agent always pushes the branch, including changes committed by subagents. Open a draft PR if the branch has no open PR. Do this without waiting to be asked. Keep unrelated changes out.
 - git-spice is `git-spice` (not `gs`; `which gs` failing proves nothing). Use it for every stack operation: branch create/track, submit, upstack restack, ls. Never hand-rebase a stack or edit GitHub base branches.
 
 # PRs
