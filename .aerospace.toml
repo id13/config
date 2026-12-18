@@ -127,6 +127,8 @@ shift-alt-2 = 'move-node-to-workspace 2'
 shift-alt-3 = 'move-node-to-workspace 3'
 shift-alt-4 = 'move-node-to-workspace 4'
 shift-alt-5 = 'move-node-to-workspace 5'
+shift-alt-6 = 'move-node-to-workspace 6'
+
 
 # --- Focus workspace ---
 alt-1 = 'workspace 1'
@@ -134,6 +136,7 @@ alt-2 = 'workspace 2'
 alt-3 = 'workspace 3'
 alt-4 = 'workspace 4'
 alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
 
 # --- Move window to display (monitor) left/right ---
 shift-alt-r = ['move-node-to-monitor left', 'focus-monitor left']

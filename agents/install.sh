@@ -16,7 +16,7 @@ link() {
   echo "linked $path"
 }
 
-for f in "$HOME/.agents/AGENTS.md" "$HOME/.codex/AGENTS.md" "$HOME/.claude/CLAUDE.md" "$HOME/.config/opencode/AGENTS.md"; do
+for f in "$HOME/.agents/AGENTS.md" "$HOME/.codex/AGENTS.md" "$HOME/.claude/CLAUDE.md" "$HOME/.config/opencode/AGENTS.md" "$HOME/.gemini/AGENTS.md"; do
   link "$SRC/AGENTS.md" "$f"
 done
 

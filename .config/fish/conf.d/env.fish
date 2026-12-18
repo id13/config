@@ -215,3 +215,5 @@ end
 
 # To remove a variable:
 # set -e VAR_NAME
+
+set -gx LEFTHOOK 0

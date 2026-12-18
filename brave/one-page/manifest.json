@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "One Page",
+  "version": "1.6.2",
+  "description": "Links replace the current page, Cmd+click opens a new window, one tab per window, history stack in the side panel.",
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "storage",
+    "sidePanel",
+    "scripting",
+    "favicon"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "action": {
+    "default_title": "History stack"
+  },
+  "commands": {
+    "toggle-sidebar": {
+      "suggested_key": {
+        "default": "Ctrl+Y",
+        "mac": "Command+Y"
+      },
+      "description": "Toggle the history stack sidebar"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

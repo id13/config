@@ -3,8 +3,7 @@
     "allow": [
       "Bash(mkdir:*)",
       "Bash(find:*)",
-      "WebFetch(domain:zellij.dev)",
-      "WebSearch"
+      "WebFetch(domain:zellij.dev)"
     ],
     "deny": []
   }

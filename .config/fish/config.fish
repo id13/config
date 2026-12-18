@@ -28,3 +28,8 @@ set --export PATH $BUN_INSTALL/bin $PATH
 
 # google-cloud-sdk
 set --export PATH /opt/homebrew/Caskroom/gcloud-cli/latest/google-cloud-sdk/bin $PATH
+source ~/repos/dust-tt/dust/x/jd/infra-sandboxing-prj/shell/init.fish
+
+
+# Added by Antigravity CLI installer
+set -gx PATH "/Users/jd/.local/bin" $PATH

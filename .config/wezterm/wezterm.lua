@@ -60,23 +60,23 @@ config.use_fancy_tab_bar = false
 -- Custom tab bar formatting with more padding and better styling
 wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_width)
 	local pane = tab.active_pane
-	local opencode_status = pane.user_vars.OPENCODE_STATUS
+	local agent_status = pane.user_vars.CODEX_STATUS
+	if not agent_status or agent_status == "" then
+		agent_status = pane.user_vars.OPENCODE_STATUS
+	end
 	local cwd_uri = pane.current_working_dir
-	local title = ""
+	local title = tab.tab_title
 
-	if cwd_uri then
+	if #title == 0 and cwd_uri then
 		local cwd = cwd_uri.file_path or cwd_uri
 		title = cwd:match("([^/]+)/?$") or cwd
-	else
-		-- Fall back to pane title
-		title = tab.tab_title
-		if #title == 0 then
-			title = tab.active_pane.title
-		end
+	end
+	if #title == 0 then
+		title = pane.title
 	end
 
 	-- Truncate title if too long
-	local max_title_len = opencode_status and opencode_status ~= "" and 23 or 30
+	local max_title_len = agent_status and agent_status ~= "" and 23 or 30
 	if #title > max_title_len then
 		title = title:sub(1, max_title_len - 3) .. "..."
 	end
@@ -107,23 +107,22 @@ wezterm.on("format-tab-title", function(tab, tabs, panes, config, hover, max_wid
 		{ Text = "  " },
 		{ Text = title },
 	}
-	if status_icon[opencode_status] then
+	if status_icon[agent_status] then
 		table.insert(result, { Text = "  " })
-		table.insert(result, { Foreground = { Color = status_color[opencode_status] } })
-		table.insert(result, { Text = status_icon[opencode_status] })
+		table.insert(result, { Foreground = { Color = status_color[agent_status] } })
+		table.insert(result, { Text = status_icon[agent_status] })
 	end
 	table.insert(result, { Text = "  " })
 	return result
 end)
 
--- OpenCode's built-in alerts cover unfocused windows. When another WezTerm
--- pane/tab is focused, turn its completion status into a macOS notification too.
 wezterm.on("user-var-changed", function(window, pane, name, value)
-	if name ~= "OPENCODE_STATUS" or (value ~= "done" and value ~= "failed") then
+	local agent = ({ OPENCODE_STATUS = "OpenCode", CODEX_STATUS = "Codex" })[name]
+	if not agent or (value ~= "done" and value ~= "failed") then
 		return
 	end
 	if window:is_focused() and window:active_pane():pane_id() ~= pane:pane_id() then
-		window:toast_notification("OpenCode", value == "done" and "Task finished" or "Task failed")
+		window:toast_notification(agent, value == "done" and "Task finished" or "Task failed")
 	end
 end)
 
@@ -243,6 +242,27 @@ config.keys = {
 			if is_vim(pane) then
 				win:perform_action(act.ActivateCopyMode, pane)
 			end
+		end),
+	},
+
+	-- New tab, prompted for a name that sticks (empty or Escape keeps the cwd title)
+	{
+		key = "t",
+		mods = "SUPER",
+		action = wezterm.action_callback(function(win, pane)
+			local cwd = pane:get_current_working_dir()
+			local tab, new_pane = win:mux_window():spawn_tab({ cwd = cwd and (cwd.file_path or cwd) or nil })
+			win:perform_action(
+				act.PromptInputLine({
+					description = "Tab name",
+					action = wezterm.action_callback(function(_, _, line)
+						if line and #line > 0 then
+							tab:set_title(line)
+						end
+					end),
+				}),
+				new_pane
+			)
 		end),
 	},
 

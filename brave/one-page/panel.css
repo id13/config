@@ -1,0 +1,83 @@
+:root {
+  color-scheme: light dark;
+  --bg: Canvas;
+  --fg: #1f2328;
+  --muted: #6e7781;
+  --hover: rgba(127, 127, 127, 0.12);
+  --current: rgba(56, 132, 255, 0.16);
+  --accent: #3884ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #39393b;
+    --fg: #ececee;
+    --muted: #a1a1a6;
+    --hover: #454548;
+    --current: #525256;
+    --accent: transparent;
+  }
+}
+
+body {
+  margin: 0;
+  font: 14px/1.35 -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+ol {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  gap: 2px 6px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+}
+
+li:hover {
+  background: var(--hover);
+}
+
+li.current {
+  background: var(--current);
+  border-left-color: var(--accent);
+  cursor: default;
+}
+
+li.forward {
+  opacity: 0.5;
+}
+
+img {
+  width: 14px;
+  height: 14px;
+  grid-area: 2 / 1;
+}
+
+.title {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+
+.host {
+  grid-area: 2 / 2;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#empty {
+  color: var(--muted);
+  padding: 12px 14px;
+}
