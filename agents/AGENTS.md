@@ -74,6 +74,11 @@ Source: ~/repos/id13/config/agents/AGENTS.md, symlinked into every harness by ag
 
 - Drafts only, for subagents too. jd flips them ready.
 - Use the repo template. For a small fix, two Description bullets usually suffice. State the problem in one sentence, sized when known. State the change in one sentence. Add a gain only if it tells the reviewer something new.
+- Before creating or updating a PR, read the description without the diff or chat. Could a teammate unfamiliar with the code explain who is affected, what goes wrong, why it matters and how the change fixes it? Rewrite until they can.
+- For a multi-step fix, use `### The problem` and `### Changes` under Description. Number the steps in the current flow when order matters. Name the step that can fail, what happens on retry when relevant, and the consequence for the user. Match each change to the problem it solves.
+  - **Before** “Revocation could commit before group removal. Commit both changes together.”
+  - **The problem** “Removing an admin ends their workspace membership first. If the next step fails, they stay in the admins group. A retry stops because they already left the workspace. If they rejoin as a regular member, they could regain admin permissions.”
+  - **Changes** “Remove both memberships in one transaction. If either removal fails, both roll back and the caller can retry.”
 - Never use "I" (or "my", "me") in a PR description. Write it impersonally: "624 rows were counted", "This PR clears the row", not "I counted", "I cleared".
 - Put regression evidence in Tests. In Risk, name the consequence and say whether the change introduces it or the existing system already has it. Give the rollout action in Deploy Plan.
 - Cut implementation walkthroughs, inventories of unchanged behavior, and facts already covered in another section. Use a details block only for evidence a reviewer needs to judge the change. Bullet counts and word budgets are ceilings.
